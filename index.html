@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Satisfying Games Arcade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            background-color: #0a0a0a;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+        #game-viewport {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 100;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 110;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid white;
+            color: white;
+            cursor: pointer;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Home Menu -->
+    <div id="main-menu" class="p-6 max-w-5xl mx-auto">
+        <header class="text-center py-12">
+            <h1 class="text-5xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-4">
+                SATISFYING ARCADE
+            </h1>
+            <p class="text-gray-400">Duniya ke sabse relaxing aur satisfying games, ek hi jagah!</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Game 1 -->
+            <div class="game-card p-6 rounded-3xl text-center" onclick="launchGame('reflection')">
+                <div class="text-4xl mb-4">⚡</div>
+                <h3 class="text-xl font-bold mb-2">Reflection Test</h3>
+                <p class="text-sm text-gray-500">Apne reaction speed ko check karein.</p>
+            </div>
+
+            <!-- Game 2 -->
+            <div class="game-card p-6 rounded-3xl text-center" onclick="launchGame('zen')">
+                <div class="text-4xl mb-4">🌊</div>
+                <h3 class="text-xl font-bold mb-2">Zen Flow</h3>
+                <p class="text-sm text-gray-500">Particles ke saath sukoon payein.</p>
+            </div>
+
+            <!-- Game 3 -->
+            <div class="game-card p-6 rounded-3xl text-center" onclick="launchGame('popit')">
+                <div class="text-4xl mb-4">🎈</div>
+                <h3 class="text-xl font-bold mb-2">Pop It & Paint</h3>
+                <p class="text-sm text-gray-500">Bubbles fodein aur rang bharein.</p>
+            </div>
+
+            <!-- Game 4 -->
+            <div class="game-card p-6 rounded-3xl text-center" onclick="launchGame('neon')">
+                <div class="text-4xl mb-4">⚔️</div>
+                <h3 class="text-xl font-bold mb-2">Neon Slice</h3>
+                <p class="text-sm text-gray-500">Neon pipes ko tezi se kaatein.</p>
+            </div>
+
+            <!-- Game 5 -->
+            <div class="game-card p-6 rounded-3xl text-center" onclick="launchGame('liquid')">
+                <div class="text-4xl mb-4">🧪</div>
+                <h3 class="text-xl font-bold mb-2">Liquid Pour</h3>
+                <p class="text-sm text-gray-500">Rangon ko mila kar art banayein.</p>
+            </div>
+
+            <!-- Game 6 -->
+            <div class="game-card p-6 rounded-3xl text-center" onclick="launchGame('wire')">
+                <div class="text-4xl mb-4">💍</div>
+                <h3 class="text-xl font-bold mb-2">Neon Wire</h3>
+                <p class="text-sm text-gray-500">Steady hand se wire loop paar karein.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Viewport -->
+    <div id="game-viewport">
+        <button class="back-btn" onclick="closeGame()">← Back to Menu</button>
+        <iframe id="game-frame"></iframe>
+    </div>
+
+    <script>
+        // Games ki List aur unka Code
+        const games = {
+            reflection: `
+                <!DOCTYPE html>
+                <html lang="hi">
+                <head>
+                    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <style>body{background:#111;color:white;touch-action:none;user-select:none;}</style>
+                </head>
+                <body class="flex flex-col items-center justify-center h-screen">
+                    <div id="main" class="w-full h-full flex flex-col items-center justify-around p-10 cursor-pointer">
+                        <div class="text-center">
+                            <h2 id="st" class="text-2xl font-bold text-yellow-400">Taiyaar?</h2>
+                            <p id="sub" class="text-gray-500">Screen par tap karein</p>
+                        </div>
+                        <div id="lt" class="w-32 h-32 rounded-full bg-gray-700 transition-all"></div>
+                        <div id="tm" class="text-5xl font-mono">000ms</div>
+                    </div>
+                    <script>
+                        let s='IDLE',st,iv,lt=document.getElementById('lt'),tm=document.getElementById('tm'),stT=document.getElementById('st'),sub=document.getElementById('sub');
+                        function start(){s='WAIT';stT.innerText='Rukiye...';lt.style.background='#fbbf24';setTimeout(()=>{if(s==='WAIT'){s='GO';lt.style.background='#1f2937';stT.innerText='TAP!';st=performance.now();iv=setInterval(()=>{tm.innerText=Math.floor(performance.now()-st)+'ms'},10)}},2000+Math.random()*3000)}
+                        document.getElementById('main').onclick=()=>{
+                            if(s==='IDLE'||s==='RES')start();
+                            else if(s==='WAIT'){s='RES';stT.innerText='Early!';tm.innerText='ERR';}
+                            else if(s==='GO'){s='RES';clearInterval(iv);stT.innerText='Great!';}
+                        }
+                    <\/script>
+                </body></html>
+            `,
+            zen: `
+                <!DOCTYPE html>
+                <html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;background:#000;overflow:hidden;touch-action:none;}canvas{display:block;}</style></head>
+                <body><canvas id="c"></canvas><script>
+                const c=document.getElementById('c'),x=c.getContext('2d');let w,h,p=[],m={x:-1,y:-1,a:0};
+                class P{constructor(){this.i()}i(){this.x=Math.random()*w;this.y=Math.random()*h;this.vx=0;this.vy=0;this.r=2;this.c="hsl("+Math.random()*360+",70%,60%)"}u(){if(m.a){let dx=m.x-this.x,dy=m.y-this.y,d=Math.sqrt(dx*dx+dy*dy);if(d<300){this.vx+=dx*0.01;this.vy+=dy*0.01}}this.vx*=0.95;this.vy*=0.95;this.x+=this.vx;this.y+=this.vy}d(){x.fillStyle=this.c;x.beginPath();x.arc(this.x,this.y,this.r,0,7);x.fill()}}
+                function res(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;p=[];for(let i=0;i<800;i++)p.push(new P())}
+                function ani(){x.fillStyle='rgba(0,0,0,0.1)';x.fillRect(0,0,w,h);p.forEach(i=>{i.u();i.d()});requestAnimationFrame(ani)}
+                window.onmousemove=e=>{m.x=e.clientX;m.y=e.clientY;m.a=1};window.onmousedown=()=>m.a=1;window.onmouseup=()=>m.a=0;
+                window.ontouchmove=e=>{m.x=e.touches[0].clientX;m.y=e.touches[0].clientY;m.a=1};window.onresize=res;res();ani();
+                <\/script></body></html>
+            `,
+            popit: `
+                <!DOCTYPE html>
+                <html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;background:#1a1a1a;overflow:hidden;touch-action:none;}canvas{display:block;}</style></head>
+                <body><canvas id="c"></canvas><script>
+                const c=document.getElementById('c'),x=c.getContext('2d');let w,h,b=[],s=[];
+                class B{constructor(){this.i()}i(){this.r=Math.random()*20+20;this.x=Math.random()*w;this.y=h+50;this.s=Math.random()*2+1;this.c="hsl("+Math.random()*360+",70%,60%)"}u(){this.y-=this.s;if(this.y<-50)this.i()}d(){x.beginPath();x.arc(this.x,this.y,this.r,0,7);x.fillStyle=this.c;x.fill()}}
+                function res(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;b=[];for(let i=0;i<15;i++)b.push(new B())}
+                function ani(){x.fillStyle='#1a1a1a';x.fillRect(0,0,w,h);s.forEach((p,i)=>{x.globalAlpha=p.a;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.a-=0.01;if(p.a<=0)s.splice(i,1)});x.globalAlpha=1;b.forEach(i=>{i.u();i.d()});requestAnimationFrame(ani)}
+                window.onmousedown=e=>{let mx=e.clientX,my=e.clientY;b.forEach(i=>{let d=Math.sqrt((i.x-mx)**2+(i.y-my)**2);if(d<i.r){for(let j=0;j<5;j++)s.push({x:i.x+(Math.random()-0.5)*20,y:i.y+(Math.random()-0.5)*20,r:Math.random()*15,c:i.c,a:1});i.i()}})}
+                window.ontouchstart=e=>{e.preventDefault();window.onmousedown(e.touches[0])};window.onresize=res;res();ani();
+                <\/script></body></html>
+            `,
+            neon: `
+                <!DOCTYPE html>
+                <html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;background:#000;overflow:hidden;touch-action:none;}canvas{display:block;}</style></head>
+                <body><canvas id="c"></canvas><script>
+                const c=document.getElementById('c'),x=c.getContext('2d');let w,h,t=[],tr=[];
+                class T{constructor(){this.i()}i(){this.x=Math.random()*w;this.y=h+50;this.vy=-10;this.c="hsl("+Math.random()*360+",100%,50%)";this.a=0}u(){this.y+=this.vy;this.vy+=0.15;if(this.y>h+100)this.i()}d(){x.save();x.translate(this.x,this.y);x.fillStyle=this.c;x.shadowBlur=15;x.shadowColor=this.c;x.fillRect(-10,-40,20,80);x.restore()}}
+                function res(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;t=[new T(),new T()]}
+                function ani(){x.fillStyle='rgba(0,0,0,0.3)';x.fillRect(0,0,w,h);t.forEach(i=>{i.u();i.d()});if(tr.length>1){x.beginPath();x.moveTo(tr[0].x,tr[0].y);tr.forEach(p=>x.lineTo(p.x,p.y));x.strokeStyle='#fff';x.lineWidth=4;x.stroke();tr.shift()}requestAnimationFrame(ani)}
+                window.onmousemove=e=>{let p={x:e.clientX,y:e.clientY};tr.push(p);t.forEach(i=>{if(Math.sqrt((i.x-p.x)**2+(i.y-p.y)**2)<50)i.i()})}
+                window.ontouchmove=e=>{e.preventDefault();window.onmousemove(e.touches[0])};window.onresize=res;res();ani();
+                <\/script></body></html>
+            `,
+            liquid: `
+                <!DOCTYPE html>
+                <html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;background:#050505;overflow:hidden;touch-action:none;}canvas{display:block;}</style></head>
+                <body><canvas id="c"></canvas><script>
+                const c=document.getElementById('c'),x=c.getContext('2d');let w,h,p=[],is=0,mx,my,clr="#0ff";
+                class P{constructor(x,y,c){this.x=x;this.y=y;this.c=c;this.vx=(Math.random()-0.5)*4;this.vy=2}u(){this.vy+=0.1;this.x+=this.vx;this.y+=this.vy;if(this.y>h-10){this.y=h-10;this.vy=0;this.vx*=0.9}}d(){x.fillStyle=this.c;x.beginPath();x.arc(this.x,this.y,6,0,7);x.fill()}}
+                function res(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
+                function ani(){x.fillStyle='rgba(5,5,5,0.05)';x.fillRect(0,0,w,h);if(is){for(let i=0;i<3;i++)p.push(new P(mx,my,clr))}p.forEach(i=>{i.u();i.d()});if(p.length>1000)p.shift();requestAnimationFrame(ani)}
+                window.onmousedown=e=>{is=1;mx=e.clientX;my=e.clientY;clr="hsl("+Math.random()*360+",70%,60%)"};window.onmouseup=()=>is=0;window.onmousemove=e=>{mx=e.clientX;my=e.clientY}
+                window.ontouchstart=e=>{is=1;mx=e.touches[0].clientX;my=e.touches[0].clientY;clr="hsl("+Math.random()*360+",70%,60%)"};window.ontouchend=()=>is=0;window.ontouchmove=e=>{mx=e.touches[0].clientX;my=e.touches[0].clientY};window.onresize=res;res();ani();
+                <\/script></body></html>
+            `,
+            wire: `
+                <!DOCTYPE html>
+                <html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;background:#050505;overflow:hidden;touch-action:none;color:#0ff;font-family:sans-serif;}canvas{display:block;}.s{position:fixed;top:10px;width:100%;text-align:center;pointer-events:none;}</style></head>
+                <body><div class="s" id="st">Ring pakad kar wire par chalein</div><canvas id="c"></canvas><script>
+                const c=document.getElementById('c'),x=c.getContext('2d'),stE=document.getElementById('st');let w,h,pts=[],r={x:0,y:0,r:28,iR:18},drg=0,gm='P';
+                function gen(){pts=[];let s=10,pad=60;for(let i=0;i<=s;i++){pts.push({x:pad+(i*(w-pad*2)/s),y:h/2+Math.random()*h*0.5-h*0.25})}r.x=pts[0].x;r.y=pts[0].y}
+                function dist(px,py){let min=Infinity;for(let i=0;i<pts.length-1;i++){let p1=pts[i],p2=pts[i+1],l2=(p2.x-p1.x)**2+(p2.y-p1.y)**2,t=Math.max(0,Math.min(1,((px-p1.x)*(p2.x-p1.x)+(py-p1.y)*(p2.y-p1.y))/l2)),dist=Math.sqrt((px-(p1.x+t*(p2.x-p1.x)))**2+(py-(p1.y+t*(p2.y-p1.y)))**2);if(dist<min)min=dist}return min}
+                function res(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;gen()}
+                function ani(){x.fillStyle='#050505';x.fillRect(0,0,w,h);x.beginPath();x.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length;i++){const xc=(pts[i-1].x+pts[i].x)/2,yc=(pts[i-1].y+pts[i].y)/2;x.quadraticCurveTo(pts[i-1].x,pts[i-1].y,xc,yc)}x.lineTo(pts[pts.length-1].x,pts[pts.length-1].y);x.strokeStyle='#0ff';x.lineWidth=6;x.shadowBlur=15;x.shadowColor='#0ff';x.stroke();x.shadowBlur=0;
+                x.beginPath();x.arc(r.x,r.y,r.r,0,7);x.arc(r.x,r.y,r.iR,0,7,1);x.fillStyle=(gm==='H')?'#f00':(gm==='W')?'#0f0':'#fff';x.fill();
+                if(gm==='P'&&drg){let d=dist(r.x,r.y);if(d>r.iR-3){gm='H';stE.innerText='HIT!';setTimeout(()=>{gm='P';stE.innerText='Dobara...';gen()},1000)}if(r.x>w-80){gm='W';stE.innerText='WIN!';setTimeout(()=>{gm='P';stE.innerText='Naya Level...';gen()},1500)}}requestAnimationFrame(ani)}
+                window.onmousedown=e=>{let d=Math.sqrt((e.clientX-r.x)**2+(e.clientY-r.y)**2);if(d<50)drg=1};window.onmouseup=()=>drg=0;window.onmousemove=e=>{if(drg&&gm==='P'){r.x=e.clientX;r.y=e.clientY}}
+                window.ontouchstart=e=>{window.onmousedown(e.touches[0])};window.ontouchend=()=>drg=0;window.ontouchmove=e=>{if(drg)e.preventDefault();window.onmousemove(e.touches[0])};window.onresize=res;res();ani();
+                <\/script></body></html>
+            `
+        };
+
+        function launchGame(id) {
+            const viewport = document.getElementById('game-viewport');
+            const frame = document.getElementById('game-frame');
+            const menu = document.getElementById('main-menu');
+
+            menu.style.opacity = '0';
+            setTimeout(() => {
+                menu.style.display = 'none';
+                viewport.style.display = 'block';
+                frame.srcdoc = games[id];
+            }, 300);
+        }
+
+        function closeGame() {
+            const viewport = document.getElementById('game-viewport');
+            const menu = document.getElementById('main-menu');
+            const frame = document.getElementById('game-frame');
+
+            viewport.style.display = 'none';
+            menu.style.display = 'block';
+            frame.srcdoc = '';
+            setTimeout(() => {
+                menu.style.opacity = '1';
+            }, 50);
+        }
+    </script>
+</body>
+</html>
+
